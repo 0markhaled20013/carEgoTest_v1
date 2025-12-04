@@ -52,6 +52,7 @@
     <!-- template styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/dark.css" />
   </head>
 
   <body class="custom-cursor">
@@ -358,20 +359,9 @@
                   </div>
                 </div>
                 <div>
-                  <a
-                    href="about-dark.html"
-                    style="
-                      padding: 10px 20px;
-                      text-decoration: none;
-                      border: 2px solid #fff;
-                      border-radius: 20px;
-                      display: inline-block;
-                      font-family: sans-serif;
-                      text-align: center;
-                    "
-                  >
-                    <span class="icon-dark"> </span>
-                  </a>
+                  <button id="theme-toggle" class="theme-toggle btn-toggle">
+                    <span id="icon">🌙</span> Dark Mode
+                  </button>
                 </div>
                 <!-- <div class="main-menu__search-cart-box">
                   <div class="main-menu__search-cart-box">
@@ -3252,5 +3242,6 @@
 
     <!-- template js -->
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/darkMode.js"></script>
   </body>
 </html>

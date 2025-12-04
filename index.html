@@ -51,6 +51,7 @@
 
     <!-- template styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dark.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
   </head>
 
@@ -459,20 +460,9 @@
               </div>
               <div class="main-menu__right">
                 <div>
-                  <a
-                    href="about-dark.html"
-                    style="
-                      padding: 10px 20px;
-                      text-decoration: none;
-                      border: 2px solid #fff;
-                      border-radius: 20px;
-                      display: inline-block;
-                      font-family: sans-serif;
-                      text-align: center;
-                    "
-                  >
-                    <span class="icon-dark"> </span>
-                  </a>
+                  <button id="theme-toggle" class="theme-toggle btn-toggle">
+                    <span id="icon">🌙</span> Dark Mode
+                  </button>
                 </div>
                 <!-- <div class="main-menu__search-cart-box">
                   <div class="main-menu__search-cart-box">
@@ -946,6 +936,7 @@
                     </div>
                     <div class="about-one__author-sign">
                       <img
+                        id="image_logo"
                         src="assets/images/brand/logo-black.png"
                         alt="logo"
                         style="width: 150px"
@@ -2740,9 +2731,13 @@
           <div class="container">
             <div class="site-footer__bottom-inner">
               <p class="site-footer__bottom-text">
-                © Copywright 2025 by
+                © Copywright <span id="year"></span> by
                 <a href="#">Engr. MOSAB</a>
                 All Rights Reserved.
+                <script>
+                  document.getElementById("year").textContent =
+                    new Date().getFullYear();
+                </script>
               </p>
             </div>
           </div>
@@ -2954,5 +2949,6 @@
 
     <!-- template js -->
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/darkMode.js"></script>
   </body>
 </html>

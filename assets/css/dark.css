@@ -1,14 +1,50 @@
-body,
-.about-one__review-text,
-.blog-one__meta li a {
-    color: #cacbd3;
+/* ------------------------------------------------------
+   1) GLOBAL VARIABLES
+------------------------------------------------------ */
+:root {
+  /* Brand */
+  --carego-font: "Inter", sans-serif;
+  --carego-base: #d90202;
+  --carego-base-rgb: 217, 2, 2;
+
+  /* Light Mode Base Colors */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #ebebeb;
+  --color-text: #585b6b;
+  --color-heading: #070e26;
+  --color-border: #e6e6e6;
+
+  /* Shared */
+  --carego-bdr-radius: 10px;
+  --shadow-color: rgba(0, 0, 0, 0.08);
 }
 
-body,
-body.boxed-wrapper .page-wrapper,
-.about-one__img-two:before,
-.testimonial-one__single {
-    background-color: var(--carego-black);
+/* ------------------------------------------------------
+   2) DARK MODE VARIABLES (Override only what changes)
+------------------------------------------------------ */
+body.dark-mode {
+  --color-bg: #070e26; /* Main dark background */
+  --color-bg-secondary: #151425; /* Card/box background */
+  --color-text: #cacbd3; /* Primary text */
+  --color-heading: #ffffff; /* Headings */
+  --color-border: rgba(255, 255, 255, 0.14);
+}
+
+/* ------------------------------------------------------
+   3) BASE STYLING
+------------------------------------------------------ */
+
+body {
+  font-family: var(--carego-font);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
 h1,
@@ -17,158 +53,137 @@ h3,
 h4,
 h5,
 h6 {
-    color: var(--carego-white);
+  color: var(--color-heading);
+  transition: color 0.3s ease;
 }
 
-.thm-btn::before,
-.thm-btn::after {
-    background-color: var(--carego-white);
+/* ------------------------------------------------------
+   4) THEMED COMPONENTS
+------------------------------------------------------ */
+
+/* Cards (services-one) */
+.services-one__content {
+  background-color: var(--color-bg-secondary);
+  padding: 40px;
+  border-radius: var(--carego-bdr-radius);
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
 }
 
-.thm-btn:hover {
-    color: var(--carego-base);
-}
-
-.thm-btn:hover>span {
-    background-color: var(--carego-base);
-    color: var(--carego-white);
-}
-
-
-
-
-
-
-
-
-.services-one__content,
-.services-one__single:hover .services-one__count::before,
-.about-one__point li:hover .about-one__point-icon,
-.brand-one__inner,
-.team-one__content,
-.project-one__arrow a:hover,
-.project-one__content,
-.process-one__bg-color,
-.testimonial-one__wrap,
-.pricing-one__single-inner,
-.pricing-one__single-inner::before,
-.blog-one__single-inner,
-.blog-one__single-inner::before,
-.before-after__call-box .icon:hover {
-    background-color: #0a0a0a;
-}
-
-
-
-.section-title__title,
-.services-one__title a,
-.services-one__btn-box a,
-.why-choose-one__points-list li p,
-.why-choose-one__author-content p>span,
-.why-choose-one__author-content p a,
-.team-one__title>a,
-.project-one__title a,
-.before-after__call-box .content h4 a,
-.testimonial-one__client-name a,
-.pricing-one__price,
-.blog-one__title a,
-.blog-one__read-more {
-    color: var(--carego-white);
-}
-
-
+/* Icons */
 .services-one__icon {
-    border: 8px solid #0a0a0a;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--carego-base);
+  color: #fff;
+  margin-bottom: 20px;
+  border: 8px solid transparent;
+  transition: border-color 0.3s ease;
 }
 
-.about-one__author-sign:before {
-    background-color: rgba(var(--carego-white-rgb), .20);
+body.dark-mode .services-one__icon {
+  border-color: var(--color-bg-secondary);
 }
 
-.about-one__shape-2 {
-    opacity: .05;
+/* Links */
+.services-one__title a,
+.section-title__title,
+.team-one__title a,
+.project-one__title a,
+.blog-one__title a {
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.about-one__author-sign img {
-    filter: contrast(0.5);
+body.dark-mode .services-one__title a,
+body.dark-mode .section-title__title,
+body.dark-mode .team-one__title a,
+body.dark-mode .project-one__title a,
+body.dark-mode .blog-one__title a {
+  color: #fff;
 }
 
-.about-one__shape-2 img,
-.team-one__shape-1 img {
-    filter: grayscale(1);
+/* Buttons */
+.thm-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: var(--carego-base);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
 }
 
-.about-one__shape-1 img,
-.faq-one__bg-shape {
-    filter: invert(1);
+.thm-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: transparent;
+  transition: all 0.3s ease;
 }
 
-.about-one__video-icon {
-    color: var(--carego-white);
-    background-color: #0a0a0a;
+/* Hover (light + dark unified logic) */
+.thm-btn:hover {
+  background-color: #fff;
+  color: var(--carego-base);
 }
 
-.about-one__video-icon:hover {
-    background-color: var(--carego-white);
-    color: var(--carego-base);
+/* ------------------------------------------------------
+   5) LAYOUT (demo only)
+------------------------------------------------------ */
+.container {
+  max-width: 900px;
+  width: 90%;
+  padding: 20px;
 }
 
-.why-choose-one__sliding-text-title {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 67.4%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.toggle-btn {
+  background-color: var(--carego-base);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+@media only screen and (min-width: 990px) and (max-width: 1200px) {
+  .main-menu__right {
+    display: none;
+  }
 }
 
-.team-one__content {
-    box-shadow: none;
+/* Button Styling */
+.btn-toggle {
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #eee;
+  color: var(--text-color);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: all 0.3s;
+  text-align: center;
 }
 
-.project-one__nav .swiper-button-prev1:hover,
-.project-one__nav .swiper-button-next1:hover {
-    color: var(--carego-white);
-    background-color: #0a0a0a;
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
 }
-
-.faq-one__left .faq-one-accrodion .accrodion,
-.faq-one__left .faq-one-accrodion .accrodion.active {
-    border: 1px solid rgba(var(--carego-white-rgb), .10);
-    background: #0a0a0a;
-}
-
-.faq-one__left .faq-one-accrodion .accrodion-title h4 {
-    color: var(--carego-white);
-}
-
-.testimonial-one__nav .swiper-button-prev1:hover,
-.testimonial-one__nav .swiper-button-next1:hover {
-    color: var(--carego-base);
-    background-color: var(--carego-white);
-}
-
-.pricing-one__single-bg-shape {
-    opacity: .2;
-    mix-blend-mode: luminosity;
-}
-
-.pricing-one__points {
-    border-top: 1px solid rgba(var(--carego-white-rgb), .10);
-}
-
-.gallery-one__top-title-box::before {
-    background-color: rgba(var(--carego-white-rgb), .15);
-}
-
-.gallery-one__top-title {
-    color: var(--carego-white);
-    background-color: var(--carego-black);
-}
-
-.why-choose-one__points-list-shape-1 {
-    background-color: rgba(var(--carego-white-rgb), .20);
-}
-
-
-
-
-/* End */
